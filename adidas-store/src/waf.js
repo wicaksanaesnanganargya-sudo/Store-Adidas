@@ -12,6 +12,9 @@ function normalizeIp(raw) {
 }
 
 function getClientIp(req, config) {
+  if (process.env.RAILWAY_ENVIRONMENT && req.headers['x-real-ip']) {
+    return normalizeIp(req.headers['x-real-ip']);
+  }
   if (config.trustProxyHeader && req.headers['x-forwarded-for']) {
     return normalizeIp(req.headers['x-forwarded-for']);
   }
