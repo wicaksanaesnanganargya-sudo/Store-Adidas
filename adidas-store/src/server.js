@@ -62,12 +62,11 @@ function readBody(req, maxBytes = 1024 * 128) {
 }
 
 function createApp(configOverrides = {}) {
-  const config = createConfig(configOverrides);
+  const config = createConfig({
+    host: process.env.HOST || '0.0.0.0',
+    ...configOverrides
+  });
   const dbManager = createDatabaseManager(config);
-  const anomalyEngine = createAnomalyEngine({ dbManager, config });
-  const backupEngine = createBackupEngine({
-    dbManager,
-    config,
     getAnomalyEngine: () => anomalyEngine
   });
   const waf = createWaf({ dbManager, config, anomalyEngine });
@@ -85,11 +84,13 @@ function createApp(configOverrides = {}) {
   function createSessionCookie(sessionId, ttlMs) {
     const signed = signSessionToken(sessionId, config.sessionSecret);
     const maxAgeSec = Math.floor(ttlMs / 1000);
-    return `adidas_sid=${encodeURIComponent(signed)}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAgeSec}`;
+    const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+    return adidas_sid=${encodeURIComponent(signed)}; HttpOnly; Path=/; SameSite=Strict${secureFlag}; Max-Age=${maxAgeSec};
   }
 
   function clearSessionCookie() {
-    return 'adidas_sid=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0';
+    const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+    return adidas_sid=; HttpOnly; Path=/; SameSite=Strict${secureFlag}; Max-Age=0;
   }
 
   function requireAuth(req, res, session, ip) {
