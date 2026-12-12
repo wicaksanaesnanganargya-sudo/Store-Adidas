@@ -96,6 +96,9 @@ function createApp(configOverrides = {}) {
     const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
     return `adidas_sid=; HttpOnly; Path=/; SameSite=Strict${secureFlag}; Max-Age=0`;
   }
+
+  function requireAuth(req, res, session, ip) {
+    if (!session) {
       anomalyEngine.recordPrivilegeEscalation({
         ip,
         userId: null,
