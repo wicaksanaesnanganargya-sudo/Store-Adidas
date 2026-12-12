@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="240" cy="288" rx="125" ry="12" fill="#000" opacity="0.14"/>
+  <!-- Left & Right Raglan Sleeves -->
+  <path d="M168 70 L90 138 L112 238 L146 234 L144 156 L172 132 Z" fill="url(#navy)"/>
+  <path d="M312 70 L390 138 L368 238 L334 234 L336 156 L308 132 Z" fill="url(#navy)"/>
+  <!-- Sleeve White 3-Stripes -->
+  <path d="M156 76 L96 138 M163 82 L103 144 M170 88 L110 150" stroke="#ffffff" stroke-width="3.5"/>
+  <path d="M324 76 L384 138 M317 82 L377 144 M310 88 L370 150" stroke="#ffffff" stroke-width="3.5"/>
+  <!-- Torso -->
+  <path d="M166 70 L314 70 L322 272 L158 272 Z" fill="url(#navy)"/>
+  <!-- White SST Collar & Piping -->
+  <path d="M204 70 C216 86 264 86 276 70 L272 54 C256 64 224 64 208 54 Z" fill="#ffffff"/>
+  <rect x="158" y="258" width="164" height="16" rx="3" fill="#ffffff"/>
+  <rect x="158" y="264" width="164" height="5" fill="#1e3a8a"/>
+  <!-- Full Zip -->
+  <line x1="240" y1="76" x2="240" y2="272" stroke="#ffffff" stroke-width="3"/>
+  <!-- Trefoil chest mark -->
+  <circle cx="282" cy="118" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

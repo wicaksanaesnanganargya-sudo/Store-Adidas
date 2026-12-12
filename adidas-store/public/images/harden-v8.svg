@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="cage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="242" cy="256" rx="176" ry="18" fill="#000" opacity="0.16"/>
+  <!-- Knit inner bootie -->
+  <path d="M84 210 C82 152 104 98 142 94 C172 90 194 114 218 114 C244 114 260 88 282 96 L352 146 C394 158 416 178 418 212 Z" fill="#18181b"/>
+  <!-- Sculpted EVA teardrop cage -->
+  <path d="M96 218 C90 162 122 126 168 128 C220 130 288 146 374 166 C408 174 424 196 418 228 C320 244 176 244 96 218 Z" fill="url(#cage)"/>
+  <!-- Teardrop cutout revealing black mesh & boost -->
+  <path d="M188 180 C206 154 252 152 284 172 C304 184 294 210 258 212 C216 214 176 200 188 180 Z" fill="#27272a" stroke="#fdba74" stroke-width="3"/>
+  <!-- Translucent outsole -->
+  <path d="M92 222 C180 244 320 244 418 224 L416 238 C318 256 178 256 96 236 Z" fill="#fed7aa" opacity="0.88"/>
+  <!-- 3 subtle heel stripes -->
+  <line x1="106" y1="158" x2="114" y2="196" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120" y1="156" x2="128" y2="196" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="134" y1="154" x2="142" y2="196" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+</svg>

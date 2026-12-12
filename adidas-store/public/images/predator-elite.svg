@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="blueBoot" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="sole" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="240" cy="264" rx="170" ry="15" fill="#000" opacity="0.14"/>
+  <g>
+    <!-- FG Studs -->
+    <polygon points="88,225 102,225 99,254 91,254" fill="#ef4444"/>
+    <polygon points="122,226 136,226 133,254 125,254" fill="#0f172a"/>
+    <polygon points="300,224 314,224 311,252 303,252" fill="#0f172a"/>
+    <polygon points="348,222 362,222 359,252 351,252" fill="#ef4444"/>
+    <polygon points="390,218 402,218 399,246 393,246" fill="#0f172a"/>
+    <!-- Soleplate -->
+    <path d="M68 206 C150 226 300 224 416 206 L418 220 C300 236 146 236 68 222 Z" fill="url(#sole)"/>
+    <!-- Boot upper -->
+    <path d="M72 206 C76 150 92 104 126 98 C154 94 176 124 204 124 C228 124 246 98 258 90 L338 148 C382 158 416 174 418 206 Z" fill="url(#blueBoot)"/>
+    <!-- Fold-over Predator tongue -->
+    <path d="M214 96 C236 80 264 84 282 110 L328 158 L254 166 C232 146 218 118 214 96 Z" fill="#ef4444"/>
+    <!-- Rubber Strikeskin fins -->
+    <g fill="#f8fafc" opacity="0.9">
+      <rect x="330" y="162" width="22" height="5" rx="2" transform="rotate(14 330 162)"/>
+      <rect x="342" y="174" width="24" height="5" rx="2" transform="rotate(14 342 174)"/>
+      <rect x="352" y="186" width="24" height="5" rx="2" transform="rotate(14 352 186)"/>
+    </g>
+    <!-- Three white stripes -->
+    <polygon points="164,208 196,138 212,144 182,210" fill="#ffffff"/>
+    <polygon points="190,212 222,146 238,152 208,214" fill="#ffffff"/>
+    <polygon points="216,214 246,154 262,160 234,216" fill="#ffffff"/>
+  </g>
+</svg>

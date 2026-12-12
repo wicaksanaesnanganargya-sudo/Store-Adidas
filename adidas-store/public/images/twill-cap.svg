@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="capBlk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="242" cy="248" rx="145" ry="18" fill="#000" opacity="0.16"/>
+  <!-- Crown -->
+  <path d="M126 196 C126 98 186 70 240 70 C294 70 342 104 344 190 Z" fill="url(#capBlk)"/>
+  <!-- Top button -->
+  <ellipse cx="236" cy="70" rx="10" ry="5" fill="#3f3f46"/>
+  <!-- Panel seams -->
+  <path d="M236 74 C216 116 206 154 206 194" fill="none" stroke="#3f3f46" stroke-width="2"/>
+  <path d="M236 74 C264 114 278 150 282 188" fill="none" stroke="#3f3f46" stroke-width="2"/>
+  <!-- Curved Brim -->
+  <path d="M198 190 C252 174 342 180 392 214 C350 230 258 226 198 190 Z" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+  <!-- Front 3-bar white embroidery -->
+  <g fill="#ffffff">
+    <polygon points="236,154 246,154 241,142 231,142"/>
+    <polygon points="250,154 260,154 252,134 242,134"/>
+    <polygon points="264,154 274,154 263,126 253,126"/>
+  </g>
+</svg>

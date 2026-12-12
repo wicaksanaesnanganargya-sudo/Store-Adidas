@@ -1,0 +1,14 @@
+{
+  "name": "adidas-store-secure",
+  "version": "1.0.0",
+  "description": "Adidas Store with zero-trust security, AES-256-GCM encrypted backups, and real-time Admin & Manager anomaly alerts",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/security.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

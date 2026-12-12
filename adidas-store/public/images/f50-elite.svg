@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="speedPlate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="242" cy="264" rx="172" ry="14" fill="#000" opacity="0.14"/>
+  <!-- Studs -->
+  <polygon points="84,226 98,226 92,254 84,254" fill="#2563eb"/>
+  <polygon points="124,226 138,226 132,254 124,254" fill="#ef4444"/>
+  <polygon points="310,224 324,224 320,252 312,252" fill="#2563eb"/>
+  <polygon points="358,220 372,220 368,250 360,250" fill="#ef4444"/>
+  <polygon points="396,214 408,214 404,242 398,242" fill="#2563eb"/>
+  <!-- Aerodynamic white laceless upper -->
+  <path d="M68 208 C72 152 88 108 118 102 C142 98 164 120 198 118 C222 116 246 94 264 98 L354 152 C394 166 420 182 420 206 Z" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <!-- Primeknit laceless collar -->
+  <path d="M126 102 C154 120 192 124 264 98 L252 126 C204 140 154 136 122 118 Z" fill="#1e293b"/>
+  <!-- Iridescent soleplate -->
+  <path d="M68 206 C158 222 308 222 420 206 L418 220 C306 234 154 234 70 222 Z" fill="url(#speedPlate)"/>
+  <!-- Bold red/blue speed stripes -->
+  <polygon points="242,196 296,128 314,136 262,198" fill="#ef4444"/>
+  <polygon points="268,200 318,138 334,146 286,202" fill="#2563eb"/>
+  <polygon points="292,202 340,148 354,154 310,204" fill="#ef4444"/>
+</svg>

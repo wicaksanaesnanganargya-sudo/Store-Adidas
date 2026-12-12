@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="suede" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="gum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c28e52"/>
+      <stop offset="100%" stop-color="#8c5a2b"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="245" cy="252" rx="175" ry="18" fill="#000" opacity="0.14"/>
+  <g filter="url(#sh)">
+    <!-- Gum outsole -->
+    <path d="M62 216 Q60 236 88 238 L392 238 Q422 237 422 216 L418 205 L64 205 Z" fill="url(#gum)"/>
+    <path d="M66 226 L418 226" stroke="#78471e" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
+    <!-- Suede upper -->
+    <path d="M72 206 C76 155 96 118 130 116 C146 115 160 128 184 128 C202 128 216 110 226 100 L318 148 C362 158 408 168 416 196 C418 202 418 206 418 206 Z" fill="url(#suede)"/>
+    <!-- T-toe suede darker overlay -->
+    <path d="M336 153 C372 162 406 172 414 196 L416 206 L340 206 C334 192 332 170 336 153 Z" fill="#044e3b" opacity="0.85"/>
+    <!-- Heel tab -->
+    <path d="M74 176 L108 122 L134 124 L98 185 Z" fill="#f8fafc"/>
+    <!-- Tongue -->
+    <path d="M214 104 L236 80 C252 84 268 104 274 126 L236 128 Z" fill="#f8fafc"/>
+    <!-- Three serrated stripes -->
+    <polygon points="186,204 218,136 234,142 204,204" fill="#ffffff"/>
+    <polygon points="214,204 244,144 260,150 232,204" fill="#ffffff"/>
+    <polygon points="242,204 270,152 286,158 260,204" fill="#ffffff"/>
+    <!-- Laces -->
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <line x1="238" y1="114" x2="262" y2="122"/>
+      <line x1="252" y1="126" x2="278" y2="134"/>
+      <line x1="268" y1="138" x2="294" y2="146"/>
+      <line x1="284" y1="150" x2="310" y2="158"/>
+    </g>
+    <!-- Gold Gazelle foil line -->
+    <line x1="176" y1="168" x2="206" y2="168" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

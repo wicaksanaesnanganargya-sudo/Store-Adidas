@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="240" cy="264" rx="88" ry="14" fill="#000" opacity="0.2"/>
+  <circle cx="240" cy="158" r="98" fill="url(#ball)" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Geometric star panels -->
+  <polygon points="240,104 254,138 290,140 262,162 272,196 240,176 208,196 218,162 190,140 226,138" fill="#1d4ed8"/>
+  <polygon points="154,116 178,128 176,154 150,164 146,138" fill="#0f172a"/>
+  <polygon points="326,116 334,138 330,164 304,154 302,128" fill="#b6ff00" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="240,214 272,226 260,250 220,250 208,226" fill="#0f172a"/>
+  <!-- Seam lines -->
+  <path d="M178 128 L226 138 M302 128 L254 138 M240 176 L240 214 M176 154 L208 196 M304 154 L272 196" stroke="#64748b" stroke-width="2" opacity="0.65"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </radialGradient>
+    <linearGradient id="charcoal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52525b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <ellipse cx="240" cy="290" rx="125" ry="12" fill="#000" opacity="0.14"/>
+  <!-- Sleeves -->
+  <path d="M168 78 L96 140 L114 236 L146 232 L144 156 L168 134 Z" fill="url(#charcoal)"/>
+  <path d="M312 78 L384 140 L366 236 L334 232 L336 156 L312 134 Z" fill="url(#charcoal)"/>
+  <!-- Ribbed cuffs -->
+  <rect x="112" y="226" width="34" height="14" rx="4" fill="#18181b" transform="rotate(-6 112 226)"/>
+  <rect x="334" y="224" width="34" height="14" rx="4" fill="#18181b" transform="rotate(6 334 224)"/>
+  <!-- Torso -->
+  <path d="M164 76 L316 76 L322 274 L158 274 Z" fill="url(#charcoal)"/>
+  <!-- Hem rib -->
+  <rect x="158" y="260" width="164" height="18" rx="4" fill="#18181b"/>
+  <!-- Structured Hood -->
+  <path d="M192 78 C192 28 288 28 288 78 C274 92 206 92 192 78 Z" fill="#3f3f46"/>
+  <path d="M206 76 C210 42 270 42 274 76 Z" fill="#18181b"/>
+  <!-- Full Zip & Pockets -->
+  <line x1="240" y1="86" x2="240" y2="274" stroke="#09090b" stroke-width="4"/>
+  <path d="M172 196 L222 196 L222 252 L168 252 Z" fill="#3f3f46" opacity="0.7"/>
+  <path d="M258 196 L308 196 L312 252 L258 252 Z" fill="#3f3f46" opacity="0.7"/>
+  <!-- Minimalist 3-bar chest emblem -->
+  <g fill="#ffffff">
+    <polygon points="274,126 280,126 277,118 271,118"/>
+    <polygon points="282,126 288,126 283,113 277,113"/>
+    <polygon points="290,126 296,126 289,108 283,108"/>
+  </g>
+</svg>

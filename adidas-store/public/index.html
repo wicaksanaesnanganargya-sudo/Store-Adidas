@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADIDAS STORE INDONESIA — Protected by Adidas Guard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Security Posture Bar -->
+  <div class="security-strip">
+    <div class="container security-strip-inner">
+      <div class="strip-left">
+        <span class="pulse-dot"></span>
+        <span>ADIDAS GUARD AKTIF: AES-256-GCM PII VAULT &bull; WAF &bull; ANOMALY RADAR &bull; AUTO ENCRYPTED BACKUP</span>
+      </div>
+      <div class="strip-right" id="healthStatusText">Memeriksa integritas sistem...</div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <svg class="adidas-logo" viewBox="0 0 60 40" aria-hidden="true">
+          <polygon points="8,36 18,36 12,24 2,24" fill="currentColor" />
+          <polygon points="22,36 32,36 22,15 12,15" fill="currentColor" />
+          <polygon points="36,36 46,36 32,6 22,6" fill="currentColor" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">adidas</span>
+          <span class="brand-sub">SECURE STORE ID</span>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-tab active" data-view="store">Katalog Toko</button>
+        <button class="nav-tab" data-view="orders" id="ordersNavBtn">Pesanan Saya</button>
+        <button class="nav-tab hidden" data-view="security" id="securityNavBtn">
+          Security &amp; Backup Center
+          <span class="badge-count hidden" id="navAlertBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-pill hidden" id="userPill">
+          <span class="role-chip" id="userRoleChip">CUSTOMER</span>
+          <span class="user-name" id="userNameText">-</span>
+          <button class="btn-ghost-sm" id="logoutBtn">Keluar</button>
+        </div>
+        <button class="btn-outline" id="openAuthBtn">Masuk / Daftar</button>
+        <button class="btn-cart" id="openCartBtn">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Real-time Anomaly Toast Container (Admin & Manager) -->
+  <div id="liveAlertBanner" class="live-alert-banner hidden">
+    <div class="container live-alert-inner">
+      <div class="live-alert-content">
+        <span class="sev-pill CRITICAL">LIVE ANOMALY ALERT</span>
+        <strong id="liveAlertTitle">Anomali Terdeteksi</strong>
+        <span id="liveAlertDesc"></span>
+      </div>
+      <div class="live-alert-actions">
+        <button class="btn-volt-sm" id="jumpToAlertsBtn">Buka Security Center</button>
+        <button class="btn-ghost-sm" id="dismissLiveAlertBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: STOREFRONT -->
+  <main id="storeView" class="view-section">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">COLLECTION 2026 &bull; ZERO-TRUST E-COMMERCE</div>
+          <h1>BUILT FOR SPEED.<br />LOCKED DOWN FOR TRUST.</h1>
+          <p>
+            Belanja koleksi resmi Adidas Running, Originals, Football, dan Basketball dengan perlindungan enkripsi
+            AES-256-GCM, WAF aktif, pencadangan data terenkripsi otomatis, serta pemantauan anomali real-time untuk Admin &amp; Manager.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalogSection" class="btn-volt">Jelajahi Produk</a>
+            <button class="btn-dark-outline" id="heroDemoSecurityBtn">Uji Coba Panel Keamanan</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stripes-accent"></div>
+          <div class="hero-card-label">PERISAI KEAMANAN TOKO</div>
+          <ul class="trust-list">
+            <li><strong>Enkripsi PII AES-256-GCM</strong> — Alamat &amp; kontak pelanggan terenkripsi di database</li>
+            <li><strong>Password scrypt + Salt Unik</strong> — Anti rainbow-table &amp; brute-force lockout</li>
+            <li><strong>Encrypted Backup (.abk.enc)</strong> — Snapshot konsisten dengan verifikasi SHA-256</li>
+            <li><strong>Dual-Role Anomaly Alert</strong> — Notifikasi instan ke Admin &amp; Manager via SSE + Email Queue</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogSection" class="container catalog-section">
+      <div class="catalog-toolbar">
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-cat="ALL">Semua</button>
+          <button class="pill" data-cat="Running">Running</button>
+          <button class="pill" data-cat="Originals">Originals</button>
+          <button class="pill" data-cat="Football">Football</button>
+          <button class="pill" data-cat="Basketball">Basketball</button>
+          <button class="pill" data-cat="Training">Training</button>
+          <button class="pill" data-cat="Accessories">Accessories</button>
+        </div>
+        <div class="search-sort">
+          <input type="search" id="searchInput" placeholder="Cari Ultraboost, Samba, Predator..." />
+          <select id="sortSelect">
+            <option value="featured">Urutkan: Unggulan</option>
+            <option value="price_asc">Harga: Terendah</option>
+            <option value="price_desc">Harga: Tertinggi</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CUSTOMER ORDERS -->
+  <main id="ordersView" class="view-section hidden">
+    <div class="container page-pad">
+      <div class="section-head">
+        <div>
+          <h2>Riwayat Pesanan &amp; Verifikasi Integritas</h2>
+          <p class="muted">Setiap transaksi dilindungi tanda tangan HMAC-SHA256 dan enkripsi alamat pengiriman AES-256-GCM.</p>
+        </div>
+        <button class="btn-outline" id="refreshOrdersBtn">Muat Ulang</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: ADMIN & MANAGER SECURITY & BACKUP COMMAND CENTER -->
+  <main id="securityView" class="view-section hidden">
+    <div class="container page-pad">
+      <div class="section-head">
+        <div>
+          <div class="kicker-dark">ADIDAS GUARD OPERATIONS CENTER</div>
+          <h2>Keamanan, Deteksi Anomali &amp; Data Backup Terenkripsi</h2>
+          <p class="muted">
+            Console khusus <strong>Security Admin</strong> dan <strong>Store Manager</strong>. Setiap anomali dikirim serentak ke Admin &amp; Manager.
+          </p>
+        </div>
+        <div class="head-actions">
+          <span class="sse-status" id="sseStatusBadge">SSE: Menghubungkan...</span>
+          <button class="btn-outline" id="refreshSecurityBtn">Refresh Data</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="securityKpis"></div>
+
+      <!-- Anomaly Simulator & Live WAF Probe -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3>Uji Deteksi Anomali &amp; Alert Admin + Manager</h3>
+            <p class="muted">Simulasikan serangan atau kirim probe SQL Injection nyata ke WAF untuk melihat alert langsung terkirim ke Admin &amp; Manager.</p>
+          </div>
+          <div class="sim-buttons">
+            <button class="btn-danger-sm" id="testRealSqliBtn">Tes Serangan SQLi Nyata ke WAF</button>
+            <button class="btn-outline-sm" data-sim="BRUTE_FORCE">Simulasi Brute-Force</button>
+            <button class="btn-outline-sm" data-sim="EXFILTRATION">Simulasi Pencurian Data</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Operations Grid -->
+      <div class="ops-grid">
+        <!-- Left: Anomaly Alerts -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Alert Anomali Real-Time</h3>
+              <p class="muted">Dikirim otomatis ke Admin &amp; Manager</p>
+            </div>
+            <select id="alertFilterStatus">
+              <option value="">Semua Status</option>
+              <option value="OPEN">OPEN</option>
+              <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+              <option value="RESOLVED">RESOLVED</option>
+            </select>
+          </div>
+          <div id="alertsList" class="alerts-list"></div>
+        </section>
+
+        <!-- Right: Encrypted Backups -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Vault Backup Terenkripsi</h3>
+              <p class="muted">Snapshot SQLite terenkripsi AES-256-GCM + checksum SHA-256</p>
+            </div>
+            <button class="btn-volt-sm" id="createBackupBtn">+ Buat Backup Sekarang</button>
+          </div>
+          <div id="backupsList" class="backups-list"></div>
+        </section>
+      </div>
+
+      <!-- IP Blocklist & Audit Logs -->
+      <div class="ops-grid">
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>IP Blocklist (Pertahanan Aktif)</h3>
+              <p class="muted">IP penyerang yang diblokir otomatis atau manual</p>
+            </div>
+            <div class="inline-form">
+              <input type="text" id="manualBlockIpInput" placeholder="Contoh: 203.0.113.50" />
+              <button class="btn-danger-sm" id="manualBlockIpBtn">Blokir IP</button>
+            </div>
+          </div>
+          <div id="blockedIpsList" class="compact-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Audit Trail Keamanan</h3>
+              <p class="muted">Catatan aktivitas autentikasi, transaksi, backup, dan alert</p>
+            </div>
+          </div>
+          <div id="auditLogsList" class="audit-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <aside id="cartDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Keranjang Belanja</h3>
+        <button class="btn-icon" id="closeCartBtn">&times;</button>
+      </div>
+      <div id="cartItemsContainer" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="promo-row">
+          <input type="text" id="promoCodeInput" placeholder="Kode promo (coba: ADIDAS10)" />
+          <button class="btn-outline-sm" id="applyPromoBtn">Pakai</button>
+        </div>
+        <div class="summary-rows">
+          <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotalText">Rp 0</strong></div>
+          <div class="sum-row"><span>Diskon</span><strong id="cartDiscountText">Rp 0</strong></div>
+          <div class="sum-row total"><span>Total</span><strong id="cartTotalText">Rp 0</strong></div>
+        </div>
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-title">Detail Pengiriman (Terenkripsi AES-256-GCM)</div>
+          <input type="text" id="shipNameInput" placeholder="Nama penerima" required />
+          <input type="text" id="shipPhoneInput" placeholder="No. HP (contoh: +62812...)" required />
+          <textarea id="shipAddressInput" rows="2" placeholder="Alamat lengkap pengiriman" required></textarea>
+          <div class="pay-row">
+            <select id="payMethodSelect">
+              <option value="VIRTUAL_ACCOUNT">Virtual Account Bank</option>
+              <option value="QRIS_SECURE">QRIS Secure</option>
+              <option value="CREDIT_CARD_TOKEN">Kartu Kredit (Tokenized)</option>
+            </select>
+            <input type="text" id="payLast4Input" maxlength="4" value="8842" placeholder="4 digit akhir" />
+          </div>
+          <button type="submit" class="btn-volt full-w">Checkout Aman Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Masuk ke Adidas Secure Store</h3>
+        <button class="btn-icon" id="closeAuthBtn">&times;</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-authtab="login">Masuk</button>
+        <button class="auth-tab" data-authtab="register">Daftar Akun</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="nama@email.com" />
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="Minimal 8 karakter" />
+        <button type="submit" class="btn-volt full-w">Masuk</button>
+
+        <div class="demo-box">
+          <div class="demo-title">Akun Demo Cepat (Untuk Uji Peran &amp; Alert):</div>
+          <div class="demo-btns">
+            <button type="button" class="btn-outline-sm demo-login-btn" data-role="customer">Customer</button>
+            <button type="button" class="btn-outline-sm demo-login-btn" data-role="manager">Store Manager</button>
+            <button type="button" class="btn-outline-sm demo-login-btn" data-role="admin">Security Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regName" required placeholder="Nama lengkap" />
+        <label>Email</label>
+        <input type="email" id="regEmail" required placeholder="nama@email.com" />
+        <label>Password (min. 8 karakter)</label>
+        <input type="password" id="regPassword" required minlength="8" placeholder="Buat password kuat" />
+        <label>No. HP (dienkripsi AES-256-GCM)</label>
+        <input type="text" id="regPhone" placeholder="+62812..." />
+        <label>Alamat (dienkripsi AES-256-GCM)</label>
+        <input type="text" id="regAddress" placeholder="Alamat pengiriman" />
+        <button type="submit" class="btn-volt full-w">Buat Akun Terenkripsi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
