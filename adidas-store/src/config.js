@@ -43,7 +43,7 @@ function createConfig(overrides = {}) {
     dataDir,
     backupDir,
     publicDir,
-    dbPath: overrides.dbPath || path.join(dataDir, 'adidas_store.db'),
+    dbPath: overrides.dbPath || path.join(dataDir, 'adidas_store_v2.db'),
     piiKey: Buffer.from(piiKey),
     backupKey: Buffer.from(backupKey),
     sessionSecret: Buffer.from(sessionSecret),
